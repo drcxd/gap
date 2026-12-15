@@ -1,8 +1,11 @@
+add_requires("glad", {configs = {profile="core"}})
+add_requires("glfw", {configs = {wayland=true}})
 add_rules("mode.debug", "mode.release")
 
 target("gap")
     set_kind("binary")
     add_files("src/*.cpp")
+    add_packages("glad", "glfw")
 
 --
 -- If you want to known more usage about xmake, please see https://xmake.io
