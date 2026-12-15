@@ -1,5 +1,11 @@
 add_requires("glad", {configs = {profile="core"}})
-add_requires("glfw", {configs = {wayland=true}})
+
+-- NOTE: With wayland support, the window does not display in
+-- WSL. Need to test it in native Wayland later.
+
+-- add_requires("glfw", {configs = {wayland=is_plat("linux")}})
+add_requires("glfw")
+
 add_rules("mode.debug", "mode.release")
 
 target("gap")
