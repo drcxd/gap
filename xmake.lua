@@ -1,10 +1,12 @@
 add_requires("glad", {configs = {profile="core"}})
 
--- NOTE: With wayland support, the window does not display in
--- WSL. Need to test it in native Wayland later.
+local is_wsl = function ()
+   return os.host() == "linux" and
+      (os.getenv("WSL_DISTRO_NAME") ~= nil or os.getenv("WSL_INTEROP") ~= nil)
+end
 
--- add_requires("glfw", {configs = {wayland=is_plat("linux")}})
-add_requires("glfw")
+-- NOTE: wayland should be only used in native Linux, not WSL.
+add_requires("glfw", {configs = {wayland=is_plat("linux") and not is_wsl()}})
 
 add_rules("mode.debug", "mode.release")
 
