@@ -1,0 +1,9 @@
+#+title: Development Notes
+
+* DONE Enable Vsync
+
+It seems that ~glfwSwapInterval~ can enable vsync on GLFW. However, the book [cite:@Szauer2020] says that if vscyn is enabled, we must call ~glFinish~ after ~SwapBuffers~. The book is based on Windows API, and ~SwapBuffers~ is a Windows API. However, I am using GLFW. I guess I do not need to call ~glFinish~ manually. It seems that GLFW handles that for me.
+
+* TODO Is calling ~glViewport~ necessary?
+
+* TODO Input Handling

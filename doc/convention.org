@@ -1,0 +1,6 @@
+#+title: Naming Conventions
+
++ Name of class, type, enumeration, and public members are written in CamelCase. For example: ~Application~ and ~Application::Initialize~. In general, anything that is public should be written in CamelCase.
++ One exception to the above rule. Name of global variables should begin with a non-capitalized "g". For example: ~gVertexArrayObject~.
++ Any non-public member should be named in camelCase.
++ Any local variable, function arguments, should use non-capitalized characters and underline to separate words.
