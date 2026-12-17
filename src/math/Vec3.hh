@@ -34,3 +34,4 @@ auto operator*(Vec3 const& l, Vec3 const& r) -> Vec3;
 auto Dot(Vec3 const& l, Vec3 const& r) -> float;
 auto LengthSquare(Vec3 const& v) -> float;
 auto Length(Vec3 const& v) -> float;
+auto Angle(Vec3 const& l, Vec3 const& r) -> float;

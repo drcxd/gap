@@ -53,5 +53,17 @@ auto Length(Vec3 const& v) -> float {
   if (length_square < Vec3::Epsilon) {
     return 0;
   }
-  return sqrt(length_square);
+  return sqrtf(length_square);
+}
+
+auto Angle(Vec3 const& l, Vec3 const& r) -> float {
+  float angle = 0;
+  float length_square_l = LengthSquare(l);
+  float length_square_r = LengthSquare(r);
+  if (length_square_l > Vec3::Epsilon && length_square_r > Vec3::Epsilon) {
+    float dot = Dot(l, r);
+    float len = sqrtf(length_square_l) * sqrtf(length_square_r);
+    angle = acosf(dot / len);
+  }
+  return angle;
 }
