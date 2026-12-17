@@ -12,7 +12,7 @@
  */
 auto GLGetString(GLenum e) -> char const* {
   return reinterpret_cast<char const*>(glGetString(e));
-};
+}
 
 GLuint gVertexArrayObject = 0;
 
