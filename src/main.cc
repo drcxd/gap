@@ -22,6 +22,7 @@ int main(int argc, char **argv) {
     return -1;
   }
 
+  Application::Get().Initialize();
 
   // TODO: Research how to create window at specific location.
   GLFWwindow* window =
@@ -52,8 +53,14 @@ int main(int argc, char **argv) {
   glGenVertexArrays(1, &gVertexArrayObject);
   glBindVertexArray(gVertexArrayObject);
 
+  glfwSwapInterval(1);
+
   double last_tick = glfwGetTime();
   while (!glfwWindowShouldClose(window)) {
+    int window_width = 0;
+    int window_height = 0;
+    glfwGetFramebufferSize(window, &window_width, &window_height);
+    glViewport(0, 0, window_width, window_height);
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_CULL_FACE);
     glPointSize(5.0F);
@@ -62,7 +69,8 @@ int main(int argc, char **argv) {
     glClearColor(0.5, 0.6, 0.7, 1.0);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT |
             GL_STENCIL_BUFFER_BIT);
-    Application::Get().Render(1.0);
+    Application::Get().Render(static_cast<float>(window_width) /
+                              static_cast<float>(window_height));
     glfwSwapBuffers(window);
     glfwPollEvents();
     double this_tick = glfwGetTime();
@@ -71,8 +79,15 @@ int main(int argc, char **argv) {
     Application::Get().Update(delta);
   }
 
-  glfwTerminate();
+  glBindVertexArray(0);
+  glDeleteVertexArrays(1, &gVertexArrayObject);
+  gVertexArrayObject = 0;
+
   gladLoaderUnloadGL();
+
+  glfwTerminate();
+
+  Application::Get().Shutdown();
 
   return 0;
 }
