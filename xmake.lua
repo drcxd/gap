@@ -1,12 +1,11 @@
 add_requires("glad", {configs = {profile="core"}})
 
-local is_wsl = function ()
-   return os.host() == "linux" and
-      (os.getenv("WSL_DISTRO_NAME") ~= nil or os.getenv("WSL_INTEROP") ~= nil)
+local is_wayland = function ()
+   return os.host() == "linux" and (os.getenv("WAYLAND_DISPLAY") ~= nil)
 end
 
 -- NOTE: wayland should be only used in native Linux, not WSL.
-add_requires("glfw", {configs = {wayland=is_plat("linux") and not is_wsl()}})
+add_requires("glfw", {configs = {wayland=is_wayland()}})
 
 add_rules("mode.debug", "mode.release")
 
