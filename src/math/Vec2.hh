@@ -7,5 +7,5 @@ template <typename T> struct TVec2 {
   inline TVec2(T x, T y) : X(x), Y(y) {}
 };
 
-typedef TVec2<float> Vec2;
-typedef TVec2<int> IVec2;
+using Vec2 = TVec2<float>;
+using IVec2 = TVec2<int>;
