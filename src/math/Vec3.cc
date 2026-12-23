@@ -5,6 +5,33 @@
 
 #include "Math.hh"
 
+auto Vec3::XAxis() -> Vec3 const& {
+  static Vec3 x = {1, 0, 0};
+  return x;
+}
+
+auto Vec3::YAxis() -> Vec3 const& {
+  static Vec3 y = {0, 1, 0};
+  return y;
+}
+
+auto Vec3::ZAxis() -> Vec3 const& {
+  static Vec3 z = {0, 0, 1};
+  return z;
+}
+
+auto Vec3::Right() -> Vec3 const& {
+  return XAxis();
+}
+
+auto Vec3::Up() -> Vec3 const& {
+  return YAxis();
+}
+
+auto Vec3::Forward() -> Vec3 const& {
+  return ZAxis();
+}
+
 auto Vec3::IsNearlyZero() const -> bool {
   return Math::IsNearlyZero(X) && Math::IsNearlyZero(Y) &&
          Math::IsNearlyZero(Z);
@@ -51,8 +78,8 @@ auto operator==(Vec3 const& l, Vec3 const& r) -> bool {
     Math::IsNearlyEqual(l.Z, r.Z);
 }
 
-auto Vec3::Dot(Vec3 const& that) const -> float {
-  return X * that.X + Y * that.Y + Z * that.Z;
+auto Vec3::Dot(Vec3 const& a, Vec3 const& b) -> float {
+  return a.X * b.X + a.Y * b.Y + a.Z * b.Z;
 }
 
 auto Vec3::LengthSquare() const -> float {
@@ -66,7 +93,7 @@ auto Vec3::Length() const -> float {
 auto Vec3::Angle(Vec3 const& l, Vec3 const& r) -> float {
   float angle = 0;
   if (!l.IsNearlyZero() && !r.IsNearlyZero()) {
-    float dot = l.Dot(r);
+    float dot = Vec3::Dot(l, r);
     float len = l.Length() * r.Length();
     // NOTE: Clamp because floating point numbers may round below -1
     // or above 1
@@ -78,7 +105,7 @@ auto Vec3::Angle(Vec3 const& l, Vec3 const& r) -> float {
 auto Vec3::Project(Vec3 const& a, Vec3 const& b) -> Vec3 {
   Vec3 ret;
   if (!b.IsNearlyZero()) {
-    float scale = a.Dot(b) / b.LengthSquare();
+    float scale = Vec3::Dot(a, b) / b.LengthSquare();
     ret = b * scale;
   }
   return ret;
@@ -92,7 +119,7 @@ auto Vec3::Reject(Vec3 const& a, Vec3 const& b) -> Vec3 {
 auto Vec3::Reflect(Vec3 const& v, Vec3 const& n) -> Vec3 {
   Vec3 ret;
   if (!n.IsNearlyZero()) {
-    float scale = v.Dot(n) / n.LengthSquare();
+    float scale = Vec3::Dot(v, n) / n.LengthSquare();
     Vec3 proj2 = n * (scale * 2.0F);
     ret = v - proj2;
   }

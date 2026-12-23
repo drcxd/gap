@@ -38,6 +38,10 @@ struct Mat4 {
                      Vec3 const& target,
                      Vec3 const& up) -> Mat4;
 
+  auto Right() const -> Vec3;
+  auto Up() const -> Vec3;
+  auto Forward() const -> Vec3;
+
   auto Row(unsigned row) const -> Vec4;
   auto Column(unsigned col) const -> Vec4;
 
@@ -54,7 +58,7 @@ struct Mat4 {
   auto Adjugate() const -> Mat4;
 
   void Invert();
-  auto Inverted() const -> Mat4;
+  auto Inverse() const -> Mat4;
 };
 
 auto operator==(Mat4 const& l, Mat4 const& r) -> bool;

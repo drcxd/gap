@@ -50,6 +50,18 @@ auto Mat4::Identity() -> Mat4 {
   return Identity;
 }
 
+auto Mat4::Right() const -> Vec3 {
+  return Vec3{V[0], V[1], V[2]};
+}
+
+auto Mat4::Up() const -> Vec3 {
+  return Vec3{V[4], V[5], V[6]};
+}
+
+auto Mat4::Forward() const -> Vec3 {
+  return Vec3{V[8], V[9], V[10]};
+}
+
 /**
  * See https://songho.ca/opengl/gl_projectionmatrix.html for the
  * derivation of this result.
@@ -122,9 +134,9 @@ auto Mat4::LookAt(Vec3 const& position,
   Vec3 up_norm = Vec3::Cross(forward, right).Normalized();
 
   Vec3 translation = {
-    -right.Dot(position),
-    -up_norm.Dot(position),
-    -forward.Dot(position),
+    -Vec3::Dot(right, position),
+    -Vec3::Dot(up_norm, position),
+    -Vec3::Dot(forward, position)
   };
 
   return {
@@ -229,7 +241,7 @@ void Mat4::Invert() {
   // TODO: Maybe generate a warning here?
 }
 
-auto Mat4::Inverted() const -> Mat4 {
+auto Mat4::Inverse() const -> Mat4 {
   Mat4 ret = *this;
   ret.Invert();
   return ret;
