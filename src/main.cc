@@ -22,8 +22,6 @@ int main(int argc, char **argv) {
     return -1;
   }
 
-  Application::Get().Initialize();
-
   // TODO: Research how to create window at specific location.
   GLFWwindow* window =
       glfwCreateWindow(500, 500, "My Window", nullptr, nullptr);
@@ -49,6 +47,8 @@ int main(int argc, char **argv) {
                    GLGetString(GL_RENDERER),
                    GLGetString(GL_VERSION),
                    GLGetString(GL_SHADING_LANGUAGE_VERSION));
+
+  Application::Get().Initialize();
 
   glGenVertexArrays(1, &gVertexArrayObject);
   glBindVertexArray(gVertexArrayObject);
@@ -83,11 +83,11 @@ int main(int argc, char **argv) {
   glDeleteVertexArrays(1, &gVertexArrayObject);
   gVertexArrayObject = 0;
 
+  Application::Get().Shutdown();
+
   gladLoaderUnloadGL();
 
   glfwTerminate();
-
-  Application::Get().Shutdown();
 
   return 0;
 }
