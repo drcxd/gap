@@ -20,6 +20,7 @@ target("gap")
     set_kind("binary")
     add_files("src/**.cc")
     add_packages("glad", "glfw")
+    add_includedirs("src")
 
 --
 -- If you want to known more usage about xmake, please see https://xmake.io
