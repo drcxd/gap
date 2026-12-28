@@ -28,18 +28,20 @@ auto Attribute<T>::Handle() const -> unsigned {
 }
 
 template<typename T>
-void Attribute<T>::Set(T* input, unsigned len) {
+void Attribute<T>::Set(T const* input, unsigned len) {
   _count = len;
   auto size = sizeof(T);
 
   glBindBuffer(GL_ARRAY_BUFFER, _handle);
-  glBufferData(GL_ARRAY_BUFFER, size * _count, input, GL_STREAM_DRAW);
+  glBufferData(GL_ARRAY_BUFFER,
+               static_cast<GLsizeiptr>(size * _count), input,
+               GL_STREAM_DRAW);
   glBindBuffer(GL_ARRAY_BUFFER, 0);
 }
 
 template<typename T>
-void Attribute<T>::Set(std::vector<T>& input) {
-  Set(input.data(), input.size());
+void Attribute<T>::Set(std::vector<T> const& input) {
+  Set(input.data(), static_cast<unsigned>(input.size()));
 }
 
 template <>
@@ -75,8 +77,6 @@ void Attribute<Vec4>::SetAttributePointer(unsigned slot) {
 template <typename T>
 void Attribute<T>::BindTo(unsigned slot) {
   glBindBuffer(GL_ARRAY_BUFFER, _handle);
-  // TODO: See documentation for `glEnableVertexAttribArray`, maybe we
-  // can replace it with `glEnableVertexArrayAttrib`.
   glEnableVertexAttribArray(slot);
   SetAttributePointer(slot);
   glBindBuffer(GL_ARRAY_BUFFER, 0);
@@ -84,7 +84,12 @@ void Attribute<T>::BindTo(unsigned slot) {
 
 template <typename T>
 void Attribute<T>::UnbindFrom(unsigned slot) {
-  glBindBuffer(GL_ARRAY_BUFFER_BINDING, _handle);
   glDisableVertexAttribArray(slot);
-  glBindBuffer(GL_ARRAY_BUFFER, 0);
 }
+
+template class Attribute<int>;
+template class Attribute<float>;
+template class Attribute<Vec2>;
+template class Attribute<Vec3>;
+template class Attribute<Vec4>;
+template class Attribute<IVec4>;
