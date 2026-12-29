@@ -7,6 +7,8 @@ end
 -- NOTE: wayland should be only used in native Linux, not WSL.
 add_requires("glfw", {configs = {wayland=is_wayland()}})
 
+add_requires("stb")
+
 add_rules("mode.debug", "mode.release")
 
 target("gap")
@@ -19,7 +21,7 @@ target("gap")
 
     set_kind("binary")
     add_files("src/**.cc")
-    add_packages("glad", "glfw")
+    add_packages("glad", "glfw", "stb")
     add_includedirs("src")
 
 --
